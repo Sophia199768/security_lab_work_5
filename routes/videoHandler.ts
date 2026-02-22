@@ -68,7 +68,13 @@ export const promotionVideo = () => {
       template = template.replace(/_primDark_/g, theme.primDark)
       const fn = pug.compile(template)
       let compiledTemplate = fn()
-      compiledTemplate = compiledTemplate.replace('<script id="subtitle"></script>', '<script id="subtitle" type="text/vtt" data-label="English" data-lang="en">' + subs + '</script>')
+      const safeSubs = entities.encode(subs)
+      compiledTemplate = compiledTemplate.replace(
+        '<script id="subtitle"></script>',
+        '<script id="subtitle" type="text/vtt" data-label="English" data-lang="en">' +
+            safeSubs +
+            '</script>'
+      )
       res.send(compiledTemplate)
     })
   }
@@ -78,7 +84,9 @@ export const promotionVideo = () => {
 }
 
 function getSubsFromFile () {
-  const subtitles = config.get<string>('application.promotion.subtitles') ?? 'owasp_promo.vtt'
+  const subtitles = utils.extractFilename(
+    config.get<string>('application.promotion.subtitles')
+  )
   const data = fs.readFileSync('frontend/dist/frontend/assets/public/videos/' + subtitles, 'utf8')
   return data.toString()
 }

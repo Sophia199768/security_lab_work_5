@@ -10,7 +10,7 @@
       @if (searchValue) {
         <div>
           <span>{{"TITLE_SEARCH_RESULTS" | translate}} - </span>
-          <span id="searchValue" [innerHTML]="searchValue"></span>
+          <span id="searchValue">{{ searchValue }}</span>
         </div>
       } @else {
         <div>{{"TITLE_ALL_PRODUCTS" | translate}}</div>
@@ -37,7 +37,7 @@
                   }
                   <div class="product" (click)="showDetail(item)" aria-label="Click for more information about the product"
                     matTooltip="Click for more information" matTooltipPosition="above">
-                    <img mat-card-image [src]="'assets/public/images/products/'+item.image" alt={{item.name}}
+                    <img mat-card-image [src]="'assets/public/images/products/'+item.image" alt="{{item.name}}"
                       class="img-responsive img-thumbnail" role="button">
                       <div class="info-box">
                         <div class="item-name">{{item.name}}</div>
